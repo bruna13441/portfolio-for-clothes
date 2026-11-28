@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo | CRUD de Roupas</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent-color: #ffffff;
+            --border-color: #2c2c2c;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            margin: 0; 
+            padding: 20px; 
+        }
+
+        .container { 
+            max-width: 1000px; 
+            margin: 40px auto; 
+            background: var(--card-bg); 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5); 
+            border: 1px solid var(--border-color);
+        }
+
+        h1 { 
+            margin-top: 0; 
+            color: #ffffff;
+            font-size: 1.8rem;
+        }
+
+        .nav-links { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 25px; 
+        }
+
+        .btn { 
+            background: #ffffff; 
+            color: #121212; 
+            padding: 10px 16px; 
+            text-decoration: none; 
+            border-radius: 6px; 
+            font-size: 0.9rem; 
+            border: 1px solid var(--border-color); 
+            cursor: pointer; 
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-secondary {
+            background: #2a2a2a;
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: #3a3a3a;
+        }
+
+        .btn-danger { 
+            background: #a94442; 
+            color: #fff; 
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background: #c9302c;
+        }
+
+        .btn-warning { 
+            background: #f0ad4e; 
+            color: #121212; 
+            border: none;
+        }
+
+        .btn-warning:hover {
+            background: #ec971f;
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+        }
+
+        th, td { 
+            padding: 14px 12px; 
+            text-align: left; 
+            border-bottom: 1px solid var(--border-color); 
+            font-size: 0.9rem; 
+        }
+
+        th { 
+            background: #252525; 
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        img { 
+            width: 45px; 
+            height: 45px; 
+            object-fit: cover; 
+            border-radius: 6px; 
+            background-color: #2a2a2a;
+        }
+
+        .actions { 
+            display: flex; 
+            gap: 8px; 
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav-links">
+            <h1>Gerenciamento de Roupas</h1>
+            <div>
+                <a href="/" class="btn btn-secondary">Ver Portfólio</a>
+                <a href="/admin/novo" class="btn">+ Adicionar Nova Roupa</a>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Foto</th>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Marca</th>
+                    <th>Preço</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for roupa in roupas %}
+                <tr>
+                    <td><img src="{{ roupa.imagem }}" alt=""></td>
+                    <td>{{ roupa.nome }}</td>
+                    <td>{{ roupa.categoria }}</td>
+                    <td>{{ roupa.marca }}</td>
+                    <td>{{ roupa.preco }}</td>
+                    <td>
+                        <div class="actions">
+                            <a href="/admin/editar/{{ roupa.id }}" class="btn btn-warning">Editar</a>
+                            <form action="/admin/deletar/{{ roupa.id }}" method="POST" style="margin: 0;" onsubmit="return confirm('Tem certeza que deseja excluir?')">
+                                <button type="submit" class="btn btn-danger">Excluir</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="text-align: center; color: var(--text-muted);">Nenhuma roupa cadastrada.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

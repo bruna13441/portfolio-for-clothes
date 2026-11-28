@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Roupas | Coleções Exclusivas</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent-color: #ffffff;
+            --border-color: #2c2c2c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+
+        header p {
+            color: var(--text-muted);
+            margin-top: 10px;
+        }
+
+        header a {
+            color: #ffffff !important;
+            border-bottom: 1px solid #ffffff !important;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Filtros */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-color);
+            color: #121212;
+            border-color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* Grade de Produtos */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            background-color: #2a2a2a;
+        }
+
+        .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            margin: 0 0 10px 0;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .card-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .details-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .details-list li {
+            margin-bottom: 6px;
+        }
+
+        .details-list span {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .card-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        /* Botão Tela Cheia no Card */
+        .btn-fullscreen {
+            background-color: #2a2a2a;
+            color: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 12px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-fullscreen:hover {
+            background-color: #ffffff;
+            color: #121212;
+        }
+
+        /* Estilo da Janela Modal (Tela Cheia) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background: #1e1e1e;
+            color: #e0e0e0;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 850px;
+            width: 100%;
+            position: relative;
+            display: flex;
+            gap: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            animation: modalFade 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-img {
+            width: 350px;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 6px;
+            background-color: #2a2a2a;
+        }
+
+        .modal-details {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-details h2 {
+            margin-top: 0;
+            font-size: 1.8rem;
+            color: #ffffff;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #a0a0a0;
+        }
+
+        .modal-close:hover {
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                flex-direction: column;
+                padding: 20px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            .modal-img {
+                width: 100%;
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Portfólio de Roupas</h1>
+        <p>Explore nossa curadoria de modelos, tecidos e coleções</p>
+        <a href="/admin" style="display: inline-block; margin-top: 15px; text-decoration: none; font-weight: bold;">Painel Administrativo (CRUD)</a>
+    </header>
+
+    <div class="container">
+        <!-- Filtros interativos com JavaScript -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterSelection('all')">Todos</button>
+            <button class="filter-btn" onclick="filterSelection('Jaquetas')">Jaquetas</button>
+            <button class="filter-btn" onclick="filterSelection('Camisas')">Camisas</button>
+            <button class="filter-btn" onclick="filterSelection('Calças')">Calças</button>
+            <button class="filter-btn" onclick="filterSelection('Malhas')">Malhas</button>
+            <button class="filter-btn" onclick="filterSelection('Alfaiataria')">Alfaiataria</button>
+            <button class="filter-btn" onclick="filterSelection('Inverno')">Inverno</button>
+            <button class="filter-btn" onclick="filterSelection('Streetwear')">Streetwear</button>
+            <button class="filter-btn" onclick="filterSelection('Vestidos')">Vestidos</button>
+        </div>
+
+        <!-- Grade de Itens vinda do Flask -->
+        <div class="grid">
+            {% for roupa in roupas %}
+            <div class="card" data-category="{{ roupa.categoria }}">
+                <img src="{{ roupa.imagem }}" alt="{{ roupa.nome }}" class="card-image">
+                <div class="card-body">
+                    <h3 class="card-title">{{ roupa.nome }}</h3>
+                    <div class="card-price">{{ roupa.preco }}</div>
+                    
+                    <ul class="details-list">
+                        <li><span>Modelo:</span> {{ roupa.modelo }}</li>
+                        <li><span>Tecido:</span> {{ roupa.tecido }}</li>
+                        <li><span>Cor:</span> {{ roupa.cor }}</li>
+                    </ul>
+
+                    <div class="card-footer">
+                        <span>Marca: <strong>{{ roupa.marca }}</strong></span>
+                        <span>Fab: {{ roupa.fabricacao }}</span>
+                    </div>
+
+                    <!-- Botão para abrir o modo Tela Cheia / Detalhes -->
+                    <button class="btn-fullscreen" onclick="abrirModal(
+                        '{{ roupa.nome }}',
+                        '{{ roupa.preco }}',
+                        '{{ roupa.modelo }}',
+                        '{{ roupa.tecido }}',
+                        '{{ roupa.cor }}',
+                        '{{ roupa.fabricacao }}',
+                        '{{ roupa.marca }}',
+                        '{{ roupa.imagem }}'
+                    )">Ver em Tela Cheia</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Janela Modal de Tela Cheia -->
+    <div id="modalTelaCheia" class="modal-overlay" onclick="fecharFora(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="fecharModal()">&times;</button>
+            <img id="modalImg" src="" alt="Roupa" class="modal-img">
+            <div class="modal-details">
+                <h2 id="modalNome"></h2>
+                <div id="modalPreco" class="card-price" style="font-size: 1.5rem; margin-bottom: 20px;"></div>
+                
+                <ul class="details-list" style="font-size: 1rem;">
+                    <li><span>Modelo:</span> <span id="modalModelo"></span></li>
+                    <li><span>Tecido:</span> <span id="modalTecido"></span></li>
+                    <li><span>Cor:</span> <span id="modalCor"></span></li>
+                    <li><span>Marca:</span> <span id="modalMarca"></span></li>
+                    <li><span>Data de Fabricação:</span> <span id="modalFabricacao"></span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript para interatividade (Filtros e Tela Cheia) -->
+    <script>
+        function filterSelection(category) {
+            const cards = document.querySelectorAll('.card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Funções da Tela Cheia (Modal)
+        function abrirModal(nome, preco, modelo, tecido, cor, fabricacao, marca, imagem) {
+            document.getElementById('modalNome').innerText = nome;
+            document.getElementById('modalPreco').innerText = preco;
+            document.getElementById('modalModelo').innerText = modelo;
+            document.getElementById('modalTecido').innerText = tecido;
+            document.getElementById('modalCor').innerText = cor;
+            document.getElementById('modalFabricacao').innerText = fabricacao;
+            document.getElementById('modalMarca').innerText = marca;
+            document.getElementById('modalImg').src = imagem;
+
+            document.getElementById('modalTelaCheia').style.display = 'flex';
+        }
+
+        function fecharModal() {
+            document.getElementById('modalTelaCheia').style.display = 'none';
+        }
+
+        function fecharFora(event) {
+            const modal = document.getElementById('modalTelaCheia');
+            if (event.target === modal) {
+                fecharModal();
+            }
+        }
+    </script>
+</body>
+</html>
